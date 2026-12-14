@@ -1,0 +1,106 @@
+body, header, p, nav, main, footer, h1, div, img, ul, figcaption, figure, section, aside{
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+header{
+    background-color: black;
+    padding: 10px;
+}
+
+header img {
+    max-height: 220px;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header, nav, main, footer {
+    padding: 20px;
+}
+
+
+footer {
+    text-align: center;
+    background-color: #f4f4f4;
+}
+section {
+    margin-bottom: 20px;
+}
+figure {
+    margin-bottom: 20px;
+}
+figcaption {
+    text-align: center;
+    font-style: italic;
+}
+section h2 {
+    margin-bottom: 10px;
+}
+
+/* Navigation styles */
+nav {
+    padding: 0;
+    background-color: #491404;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+nav li {
+    font-size: 1.2em;
+    font-family: 'Francois One', Arial, sans-serif;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+nav li:last-child {
+    border-bottom: none;
+}
+
+nav li a {
+    display: block;
+    padding: 1em;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+}
+
+nav li a:hover,
+nav li a:focus {
+    background-color: white;
+    color: #491404;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+
+
+@media screen and (min-width: 768px) {
+    nav ul {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    nav li {
+        border-bottom: none;
+    }
+
+    nav li a {
+        padding: 0.8em 1.5em;
+    }
+}
