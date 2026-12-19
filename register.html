@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Register - Infinity Gym</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Francois+One&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon/favicon.ico">
+    <script src="javascript/formValidation.js" defer></script>
+
+</head>
+<body>
+
+    <div id="container">
+        <!-- Header: logo, tagline, and gym name -->
+        <header>
+            <a href="index.html"><img src="images/Logo.jpg" alt="Infinity Gym Logo" height="220" width="297"></a>
+            <h5 style="color:white; margin:0;">Infinity Gym</h5>
+            <p style="color:white; margin:0;">Register for Membership</p>
+        </header>
+        <!-- Navigation bar -->
+        <nav>
+            <ul>
+                <li><a href="index.html">About Us</a></li>
+                <li><a href="register.html" aria-current="page">Register</a></li>
+                <li><a href="classes.html">Classes</a></li>
+            </ul>
+        </nav>
+        <figure id="hero" class="tablet-desktop">
+				<img src="images/gymHero.jpg" alt="Inside Infinity Gym">
+				<figcaption>Our gym in New York City</figcaption>
+		</figure>
+
+        <main>
+            <!-- Registration form (validated with JavaScript) -->
+            <div class="register">
+                <form id="membership-form" class="register-form">
+                    <h2>Membership Registration</h2>
+
+                    <div class="form-group">
+                        <label for="full-name">Full Name:</label>
+                        <input type="text" id="full-name" name="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="age" min="16" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="membership-type">Membership Type:</label>
+                        <select id="membership-type" name="membership-type" required>
+                            <option value="">-- Select a membership --</option>
+                            <option value="basic">Basic</option>
+                            <option value="premium">Premium</option>
+                            <option value="student">Student</option>
+                            <option value="family">Family</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goals">Fitness Goals:</label>
+                        <textarea id="goals" name="goals" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="start-date">Start Date:</label>
+                        <input type="date" id="start-date" name="start-date" required>
+                    </div>
+                    <div class="form-group membership">
+                        <p>Preferred Workout Time:</p>
+                        <input type="radio" id="morning" name="workout-time" value="morning" required>
+                        <label for="morning">Morning</label>
+                        <input type="radio" id="afternoon" name="workout-time" value="afternoon">
+                        <label for="afternoon">Afternoon</label>
+                        <input type="radio" id="evening" name="workout-time" value="evening">
+                        <label for="evening">Evening</label>
+                    </div>
+                    <div class="form-group terms">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the Terms &amp; Conditions</label>
+                    </div>
+                    <button type="button" onclick="doSubmit()">Join Now</button>
+                </form>
+
+                <!-- Image(Verticle Image) and membership plans section for tablet and desktop view -->
+                <div class="register-image tablet-desktop">
+                    <figure>
+                        <img src="images/gymExperience.jpg" alt="Training session at Infinity Gym">
+                        <figcaption>Start your journey</figcaption>
+                    </figure>
+
+                    <aside class="plans">
+                        <h2>Membership Plans &amp; Policies</h2>
+                        <div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Plan</th>
+                                        <th>Monthly Price</th>
+                                        <th>What's Included</th>
+                                        <th>Cancellation Policy</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th>Basic</th>
+                                        <td>$30</td>
+                                        <td>Free weights and cardio equipment</td>
+                                        <td>Cancel anytime with 30 days' notice</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Premium</th>
+                                        <td>$55</td>
+                                        <td>Basic plus group classes, sauna, and steam room</td>
+                                        <td>Cancel anytime with 30 days' notice</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Student</th>
+                                        <td>$25</td>
+                                        <td>Basic plus group classes (valid student ID required)</td>
+                                        <td>Cancel anytime with 14 days' notice</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Family</th>
+                                        <td>$90</td>
+                                        <td>Premium for up to 4 members, plus free childcare</td>
+                                        <td>12-month contract, cancel with 60 days' notice</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </aside>
+                </div>
+                <!-- Mobile registration image(Horizontal) and membership plans section -->
+                <div class="register-image mobile-only">
+                    <figure>
+                        <img src="images/gymExperience2.jpg" alt="Training session at Infinity Gym">
+                        <figcaption>Start your journey</figcaption>
+                    </figure>
+                </div>
+
+                 <aside class="plans mobile-only">
+                        <h2>Membership Plans &amp; Policies</h2>
+                        <div>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Plan</th>
+                                        <th>Monthly Price</th>
+                                        <th>What's Included</th>
+                                        <th>Cancellation Policy</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th>Basic</th>
+                                        <td>$30</td>
+                                        <td>Free weights and cardio equipment</td>
+                                        <td>Cancel anytime with 30 days' notice</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Premium</th>
+                                        <td>$55</td>
+                                        <td>Basic plus group classes, sauna, and steam room</td>
+                                        <td>Cancel anytime with 30 days' notice</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Student</th>
+                                        <td>$25</td>
+                                        <td>Basic plus group classes (valid student ID required)</td>
+                                        <td>Cancel anytime with 14 days' notice</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Family</th>
+                                        <td>$90</td>
+                                        <td>Premium for up to 4 members, plus free childcare</td>
+                                        <td>12-month contract, cancel with 60 days' notice</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </aside>
+
+
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; Copyright 2026. All Rights Reserved.</p>
+            <p><a href="mailto:InfinityGym@gym.net">InfinityGym@gym.net</a></p>
+        </footer>
+
+        <section class="credits">
+            <h2>Image Credits</h2>
+            <ul>
+                <li>Logo: Unsplash, <a href="https://unsplash.com/photos/a-blue-light-painting-of-an-infinite-sign-C8sH11WxjYE" >original image</a></li>
+                <li>Hero image: Unsplash, <a href="https://unsplash.com/photos/a-bike-parked-in-front-of-a-garage-door-YiMP5EGR670" >original image</a></li>
+                <li>Gym Experience: Unsplash, <a href="https://unsplash.com/photos/a-man-is-working-out-at-the-gym-2_HA_g2WJ2c" >original image</a></li>
+                <li>Gym Experience 2: Unsplash, <a href="https://unsplash.com/photos/two-person-inside-gym-exercising-buWcS7G1_28" >original image</a></li>
+            </ul>
+        </section>
+    </div>
+
+</body>
+</html>

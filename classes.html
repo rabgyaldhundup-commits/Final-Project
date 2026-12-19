@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Infinity Gym</title>
+	<meta charset="utf-8">
+    <link rel="stylesheet" href="css/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="javascript/event.js" defer></script>
+    <script src="javascript/classes.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Francois+One&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon/favicon.ico">
+ 
+    
+</head>
+<body>
+    <!-- Header: logo, gym name, and tagline -->
+    <header>
+			<a href="index.html"><img src="images/Logo.jpg" alt="Infinity Gym Logo" height="220" width="297"></a>
+            <h5 style="color:white; margin:0;">Infinity Gym</h5>
+            <p style="color:white; margin:0;">Calendar Overview</p>
+        
+
+    </header>
+    
+
+    <nav>
+        <ul>
+            <li><a href="index.html">About Us</a></li> 
+            <li><a href="register.html">Register</a></li> 
+            <li><a href="classes.html">Classes</a></li> 
+        
+        </ul>
+    </nav>
+    <main>
+        <!-- Current date, time, and class status (updated by classes.js) -->
+        <div class="statusContainer">
+            <div class="curDate">
+                <h2 id="timeHeading">Current Time</h2>
+                <div id="dateNow">11/8/2021<br >2:45:12 p.m.</div>
+            </div>
+
+            <div class="currentStatus" id="currentStatusContainer">
+                <h2 id="currentStatus">Current Status</h2>
+                
+            </div>
+        </div>
+
+        <!-- Monthly class calendar (built by classes.js and event.js) -->
+        <div id="calendar">
+      
+        </div> 
+
+        <div class="about-container aboutClass">
+            <div>
+                <h2>Our Classes</h2>
+                <p>Infinity Gym offers a class for every day of the week. Monday is Open Gym, so you can train on your own with all of our equipment. Tuesday is Cycling, a high-energy indoor ride. Wednesday is Running, with coach-led sessions to build speed and endurance. Thursday is Yoga, focused on flexibility, balance, and recovery. Friday and Saturday are Open Gym again, and Sunday is Dance, a fun way to get moving. Check the calendar above for exact times and prices.</p>
+            </div>
+            <img src="images/track.jpg" alt="About Infinity Gym">
+        </div>
+
+    </main>
+    <footer>
+			<p>&copy; Copyright 2026. All Rights Reserved.</p>
+			<p><a href="mailto:InfinityGym@gym.net">InfinityGym@gym.net</a></p>
+	</footer>
+	
+    <section class="credits">
+        <h2>Image Credits</h2>
+        <ul>
+            <li>Logo: Unsplash, <a href="https://unsplash.com/photos/a-blue-light-painting-of-an-infinite-sign-C8sH11WxjYE" >original image</a></li>
+            <li>Track: Unsplash, <a href="https://unsplash.com/photos/man-on-running-field-9HI8UJMSdZA" >original image</a></li>
+        </ul>
+    </section>
+	
+</body>
+</html>
+
+        
+    
