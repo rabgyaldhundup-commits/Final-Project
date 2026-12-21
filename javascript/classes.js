@@ -52,19 +52,10 @@ function updateCurrentStatus() {
 }
 
 // Puts the caption, weekday row, and day cells together into one table.
-function createCalendar(calDate) {
-   var calendarHTML = "<table id='calendar_table'>";
-   calendarHTML += calCaption(calDate);
-   calendarHTML += calWeekdayRow();
-   calendarHTML += calDays(calDate);
-   calendarHTML += "</table>";
-   return calendarHTML;
-}
-
 function calCaption(calDate) {
-   var monthName = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-   var thisMonth = calDate.getMonth();
    var thisYear = calDate.getFullYear();
+   var thisMonth = calDate.getMonth();
+   var monthName = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
    return "<caption>" + monthName[thisMonth] + " " + thisYear + "</caption>";
 }
 
@@ -79,42 +70,53 @@ function calWeekdayRow() {
 }
 
 function daysInMonth(calDate) {
-   var dayCount = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
    var thisYear = calDate.getFullYear();
    var thisMonth = calDate.getMonth();
-
-   if (thisYear % 4 === 0) {
-      if ((thisYear % 100 !== 0) || (thisYear % 400 === 0)) {
-         dayCount[1] = 29;
-      }
-   }
+   var dayCount = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
    return dayCount[thisMonth];
 }
+
 // Builds the table rows: blank cells before the 1st, then one cell per day
 function calDays(calDate) {
-   var day = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
-   var weekDay = day.getDay();
-   var htmlCode = "<tr>";
-   for (var i = 0; i < weekDay; i++) {
-      htmlCode += "<td></td>";
-   }
    var totalDays = daysInMonth(calDate);
    var highlightDay = calDate.getDate();
+   var day = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
+   var htmlCode = "<tr>";
+
+   // Blank cells before the 1st of the month
+   for (var i = 0; i < day.getDay(); i++) {
+      htmlCode += "<td></td>";
+   }
+
+   // One cell for each day of the month
    for (var i = 1; i <= totalDays; i++) {
       day.setDate(i);
-      weekDay = day.getDay();
+      var weekDay = day.getDay();
+      var cellStart = "<td class='calendar_dates'>";
+
+      if (i === highlightDay) {
+         cellStart = "<td class='calendar_dates' id='calendar_today'>";
+      }
       if (weekDay === 0) {
          htmlCode += "<tr>";
       }
-      if (i === highlightDay) {
-         htmlCode += "<td class='calendar_dates' id='calendar_today'>" + i + dayEvent[i] + "</td>";
-      } else {
-         htmlCode += "<td class='calendar_dates'>" + i + dayEvent[i] + "</td>";
-      }
+
+      htmlCode += cellStart + i + dayEvent[i] + "</td>";
+
       if (weekDay === 6) {
          htmlCode += "</tr>";
       }
    }
    return htmlCode;
+}
+
+// Puts the caption, weekday row, and day cells together into one table.
+function createCalendar(calDate) {
+   var calendarHTML = "<table id='calendar_table'>";
+   calendarHTML += calCaption(calDate);
+   calendarHTML += calWeekdayRow();
+   calendarHTML += calDays(calDate);
+   calendarHTML += "</table>";
+   return calendarHTML;
 }
