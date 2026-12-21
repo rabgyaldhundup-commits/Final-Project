@@ -213,6 +213,7 @@ nav li a:focus {
     grid-template-columns: 1fr;
     gap: 40px;
     margin: 0 auto;
+    min-width: 0px;
 }
 
 
@@ -285,14 +286,14 @@ button:hover {
 
 .plans {
     background-color: white;
-    padding: 20px;
+    padding: 8px;
     border-radius: 8px;
     border: 2px solid black;
 }
 
 .table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: collapse;    
 }
 
 .table th,
